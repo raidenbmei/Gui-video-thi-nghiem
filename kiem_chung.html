@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="utf-8">
+  <title>Ví dụ thí nghiệm</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --card: #fff;
+      --tx: #1c2430;
+      --mut: #667085;
+      --bd: #d9dee6;
+      --ac: #2563eb;
+      --ok: #15803d;
+      --er: #dc2626
+    }
+
+    @media (prefers-color-scheme:dark) {
+      :root {
+        --bg: #12161c;
+        --card: #1b212a;
+        --tx: #e8ecf2;
+        --mut: #98a2b3;
+        --bd: #2f3844;
+        --ac: #60a5fa;
+        --ok: #4ade80;
+        --er: #f87171;
+        color-scheme: dark
+      }
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--tx);
+      font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif
+    }
+
+    main {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 20px 16px 48px
+    }
+
+    h1 {
+      font-size: 1.5rem;
+      margin: 8px 0 14px
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px
+    }
+
+    .tab {
+      flex: 1;
+      margin: 0;
+      padding: 10px;
+      border: 1px solid var(--bd);
+      background: var(--card);
+      color: var(--tx);
+      border-radius: 8px;
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer
+    }
+
+    .tab[aria-selected="true"] {
+      background: var(--ac);
+      border-color: var(--ac);
+      color: #fff
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--bd);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 14px
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      margin: 14px 0 4px;
+      font-size: .95rem
+    }
+
+    label:first-child {
+      margin-top: 0
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--bd);
+      border-radius: 8px;
+      background: var(--bg);
+      color: var(--tx);
+      font: inherit
+    }
+
+    textarea {
+      min-height: 96px;
+      resize: vertical
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus,
+    .tab:focus-visible {
+      outline: 2px solid var(--ac);
+      outline-offset: 1px
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px
+    }
+
+    @media (max-width:520px) {
+      .row {
+        grid-template-columns: 1fr
+      }
+    }
+
+    #gui {
+      margin-top: 18px;
+      padding: 11px 20px;
+      border: 0;
+      border-radius: 8px;
+      background: var(--ac);
+      color: #fff;
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer
+    }
+
+    #gui:disabled {
+      opacity: .6;
+      cursor: default
+    }
+
+    .msg {
+      margin-top: 14px;
+      font-weight: 600
+    }
+
+    .ok {
+      color: var(--ok)
+    }
+
+    .err {
+      color: var(--er)
+    }
+
+    .req {
+      color: var(--er)
+    }
+
+    .hp {
+      position: absolute;
+      left: -9999px
+    }
+
+    .tools {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 14px
+    }
+
+    .tools input {
+      flex: 2
+    }
+
+    .tools select {
+      flex: 1
+    }
+
+    .item h3 {
+      margin: 0 0 2px;
+      font-size: 1.1rem
+    }
+
+    .meta {
+      color: var(--mut);
+      font-size: .85rem
+    }
+
+    .item h4 {
+      margin: 12px 0 2px;
+      font-size: .9rem;
+      color: var(--mut)
+    }
+
+    .item p {
+      margin: 0;
+      white-space: pre-wrap
+    }
+
+    .item a {
+      color: var(--ac)
+    }
+
+    .empty {
+      color: var(--mut);
+      text-align: center;
+      padding: 24px
+    }
+
+    .dz {
+      border: 2px dashed var(--bd);
+      border-radius: 10px;
+      padding: 22px 12px;
+      text-align: center;
+      cursor: pointer;
+      background: var(--bg)
+    }
+
+    .dz.over,
+    .dz:focus-visible {
+      border-color: var(--ac);
+      outline: none
+    }
+
+    .pg {
+      height: 8px;
+      border-radius: 4px;
+      background: var(--bd);
+      margin-top: 12px;
+      overflow: hidden
+    }
+
+    .pg div {
+      height: 100%;
+      width: 0;
+      background: var(--ac)
+    }
+
+    video,
+    .item img {
+      max-width: 100%;
+      border-radius: 8px;
+      margin-top: 12px;
+      display: block
+    }
+
+    .yt {
+      position: relative;
+      padding-top: 56.25%;
+      margin-top: 12px
+    }
+
+    .yt iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      border-radius: 8px
+    }
+
+    #prev video,
+    #prev img {
+      max-height: 220px
+    }
+
+    .del {
+      margin-top: 12px;
+      padding: 8px 14px;
+      border: 1px solid var(--er);
+      border-radius: 8px;
+      background: transparent;
+      color: var(--er);
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer
+    }
+
+    .del:disabled {
+      opacity: .6;
+      cursor: default
+    }
+
+    .btn { padding: 7px 14px; border: 1px solid var(--ac); border-radius: 8px; background: transparent; color: var(--ac); font: inherit; font-size: .9rem; font-weight: 600; cursor: pointer }
+    .btn:hover { background: color-mix(in srgb, var(--ac) 10%, transparent) }
+    .btn:disabled { opacity: .6; cursor: default }
+    .score { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--bd) }
+    .sc-line { font-weight: 600; margin-bottom: 8px }
+    .sc-form { display: grid; gap: 8px; margin-top: 10px }
+    .sc-form input { max-width: 180px }
+    .sc-form textarea { min-height: 64px }
+    .sc-act { display: flex; gap: 8px; flex-wrap: wrap }
+    .back { display: inline-block; margin-top: 4px; padding: 7px 14px; border: 1px solid var(--ac); border-radius: 8px; color: var(--ac); font-size: .9rem; font-weight: 600; text-decoration: none }
+    .back:hover { background: color-mix(in srgb, var(--ac) 10%, transparent) }
+    .back:focus-visible { outline: 2px solid var(--ac); outline-offset: 2px }
+    [hidden] {
+      display: none !important
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+    <a class="back" href="home.html">← Trang chủ</a>
+    <h1>Video thí nghiệm</h1>
+
+    <div class="tabs" role="tablist">
+      <button class="tab" id="t1" role="tab" aria-selected="true">Gửi thí nghiệm</button>
+      <button class="tab" id="t2" role="tab" aria-selected="false">Xem các video đã gửi</button>
+    </div>
+
+    <section id="p1">
+      <form id="f" class="card" novalidate>
+        <label for="ten">Tên thành viên làm <span class="req">*</span></label>
+        <textarea id="ten" name="ten" rows="2" style="min-height:64px" autocomplete="off" placeholder="Ví dụ: Nguyễn Văn An, Trần Thị Bình"></textarea>
+        <div class="meta" style="margin-top:4px">Nhập đầy đủ họ tên, ít nhất 1 người. Nhiều người thì ngăn cách bằng dấu phẩy hoặc xuống dòng đều được.</div>
+
+        <label for="tn">Tên thí nghiệm <span class="req">*</span></label>
+        <input id="tn" name="tn" placeholder="Ví dụ: Núi lửa baking soda và giấm">
+
+        <label for="mon">Môn / lĩnh vực</label>
+        <select id="mon" name="mon">
+          <option>Vật lý</option>
+          <option>Hóa học</option>
+          <option>Sinh học</option>
+          <option>Khoa học tự nhiên</option>
+          <option>Khác</option>
+        </select>
+
+        <label>Video / ảnh thí nghiệm (nếu có)</label>
+        <div id="dz" class="dz" tabindex="0" role="button" aria-label="Chọn hoặc kéo thả video, ảnh">
+          <div id="dzt">📹 Kéo thả video / ảnh vào đây<br><span class="meta">hoặc bấm để chọn file, hoặc quay / chọn từ
+              điện thoại</span></div>
+          <div id="pg" class="pg" hidden>
+            <div id="pb"></div>
+          </div>
+        </div>
+        <input id="file" type="file" accept="video/*,image/*" hidden>
+        <div id="prev"></div>
+
+        <input id="lk" name="lk" type="hidden">
+
+        <label for="mt">Mục đích</label>
+        <textarea id="mt" name="mt"></textarea>
+
+        <label for="dc">Dụng cụ, hóa chất</label>
+        <textarea id="dc" name="dc"></textarea>
+
+        <label for="cb">Các bước tiến hành</label>
+        <textarea id="cb" name="cb" placeholder="Bước 1: ...&#10;Bước 2: ..."></textarea>
+
+        <label for="kq">Kết quả / nhận xét</label>
+        <textarea id="kq" name="kq"></textarea>
+
+        <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button id="gui" type="submit">Gửi thí nghiệm</button>
+        <div id="msg" class="msg" role="status"></div>
+      </form>
+    </section>
+
+    <section id="p2" hidden>
+      <div class="tools">
+        <input id="q" type="search" placeholder="Tìm theo tên, người gửi, nội dung..." aria-label="Tìm kiếm">
+        <select id="fm" aria-label="Lọc theo môn">
+          <option value="">Tất cả môn</option>
+          <option>Vật lý</option>
+          <option>Hóa học</option>
+          <option>Sinh học</option>
+          <option>Khoa học tự nhiên</option>
+          <option>Khác</option>
+        </select>
+      </div>
+      <div id="list"></div>
+    </section>
+  </main>
+
+  <script>
+    /* ===== CẤU HÌNH =====
+       Dán địa chỉ Web app của Google Apps Script (kết thúc bằng /exec) vào đây.
+       Toàn bộ dữ liệu và file được lưu trên Google Drive của bạn (xem Code.gs). */
+    var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx9_52ToBHGXM2sDAj9HJf2qyt_WSKoiOqAAoljJuDiXIV_9_ef9lkeVo8Ch4CTgksWiw/exec";
+    var MAX_MB = 100;
+    /* ==================== */
+
+    (function () {
+      var $ = function (i) { return document.getElementById(i) };
+      var data = [], loaded = false;
+
+      function show(n) {
+        $("p1").hidden = n !== 1; $("p2").hidden = n !== 2;
+        $("t1").setAttribute("aria-selected", n === 1); $("t2").setAttribute("aria-selected", n === 2);
+        if (n === 2) load();
+      }
+      $("t1").onclick = function () { show(1) };
+      $("t2").onclick = function () { show(2) };
+
+      function api(params) {
+        return fetch(SCRIPT_URL + "?" + new URLSearchParams(params)).then(function (r) { return r.text() }).then(function (t) {
+          try { return JSON.parse(t) } catch (e) { throw new Error("badjson") }
+        });
+      }
+      function why(m) {
+        var d = {
+          badjson: "Apps Script trả về trang lỗi thay vì dữ liệu (thường do chưa Triển khai lại phiên bản mới, hoặc chưa cấp quyền Drive)",
+          net: "trình duyệt không gửi được file tới Drive (bị chặn CORS hoặc mất mạng)",
+          upload: "Drive từ chối file",
+          find: "không tìm thấy file hoặc không mở được quyền chia sẻ"
+        };
+        if (d[m]) return d[m];
+        if ((m || "").indexOf("find:") === 0) return d.find + " (" + m.slice(5) + ")";
+        if (/fetch|network/i.test(m || "")) return "không kết nối được tới Apps Script";
+        return m || "không rõ";
+      }
+
+      var uploading = false, dz = $("dz"), fi = $("file"), objUrl = null;
+      var DZ_DEFAULT = $("dzt").innerHTML;
+      function setProg(p) { $("pg").hidden = p === null; $("pb").style.width = (p || 0) + "%" }
+      function endUpload() { uploading = false; $("gui").disabled = false; setProg(null) }
+
+      function putFile(url, file) {
+        return new Promise(function (res, rej) {
+          var x = new XMLHttpRequest();
+          x.open("PUT", url);
+          x.setRequestHeader("Content-Type", file.type);
+          var sent = false;
+          x.upload.onprogress = function (e) { if (e.lengthComputable) setProg(Math.round(e.loaded / e.total * 100)) };
+          x.upload.onload = function () { sent = true };
+          x.onload = function () {
+            if (x.status >= 300) return rej(new Error("upload"));
+            var id = null;
+            try { id = JSON.parse(x.responseText).id || null } catch (e) { }
+            res(id);
+          };
+          x.onerror = function () { sent ? res(null) : rej(new Error("net")) };
+          x.send(file);
+        });
+      }
+      function findFile(name, n) {
+        return api({ action: "find", name: name }).then(function (j) {
+          if (j.ok && j.id) return j.id;
+          if (n <= 1) throw new Error(j.reason ? "find:" + j.reason : "find");
+          return new Promise(function (r) { setTimeout(r, 2000) }).then(function () { return findFile(name, n - 1) });
+        });
+      }
+
+      var pending = null;
+      function kindOf(file) { return file.type.indexOf("video") === 0 ? "video" : "image" }
+
+      /* Chọn file: chỉ xem trước, CHƯA tải lên Drive */
+      function pick(file) {
+        if (!SCRIPT_URL) { say("Trang chưa được cấu hình nơi lưu (xem phần CẤU HÌNH trong file).", "err"); return }
+        if (!/^(video|image)\//.test(file.type)) { say("Chỉ nhận video hoặc ảnh.", "err"); return }
+        if (file.size > MAX_MB * 1048576) { say("File quá lớn (tối đa " + MAX_MB + " MB).", "err"); return }
+        pending = file;
+        showPrev(file, kindOf(file));
+        var rm = document.createElement("button"); rm.type = "button"; rm.className = "del";
+        rm.textContent = "🗑 Xóa file đã chọn";
+        rm.onclick = function () { if (!uploading) { clearPick(); say("Đã bỏ file. Bạn có thể chọn file khác.") } };
+        $("prev").appendChild(rm);
+        $("dzt").innerHTML = "";
+        var ok = document.createElement("div"); ok.textContent = "📎 Đã chọn: " + file.name;
+        var sub = document.createElement("span"); sub.className = "meta"; sub.textContent = "File chỉ được tải lên Google Drive khi bạn bấm Gửi · bấm vào đây để chọn lại";
+        $("dzt").appendChild(ok); $("dzt").appendChild(sub);
+        say("");
+      }
+      function clearPick() {
+        pending = null; $("lk").value = ""; $("prev").innerHTML = ""; $("dzt").innerHTML = DZ_DEFAULT;
+        if (objUrl) { URL.revokeObjectURL(objUrl); objUrl = null }
+      }
+
+      /* Tải file đã chọn lên Drive, trả về đường link của file */
+      function uploadPending() {
+        var file = pending, kind = kindOf(file);
+        var uname = Date.now().toString(36) + Math.random().toString(36).slice(2, 6) + "_" + file.name;
+        uploading = true; $("gui").disabled = true; say("Đang tải file lên Google Drive..."); setProg(0);
+        return api({ action: "init", name: uname, mime: file.type, size: file.size, origin: location.origin })
+          .then(function (j) {
+            if (!j.url) throw new Error(j.error || "init");
+            return putFile(j.url, file);
+          })
+          .then(function (id) {
+            say("Đang hoàn tất lưu file trên Google Drive...");
+            if (id) return api({ action: "done", id: id }).then(function () { return id }, function () { return id });
+            return findFile(uname, 30);
+          })
+          .then(function (id) {
+            endUpload();
+            return kind === "video"
+              ? "https://drive.google.com/file/d/" + id + "/preview"
+              : "https://lh3.googleusercontent.com/d/" + id;
+          }, function (err) { endUpload(); throw err });
+      }
+      function showPrev(file, kind) {
+        var b = $("prev"); b.innerHTML = "";
+        if (objUrl) URL.revokeObjectURL(objUrl);
+        objUrl = URL.createObjectURL(file);
+        var el = document.createElement(kind === "video" ? "video" : "img");
+        el.src = objUrl; if (kind === "video") el.controls = true;
+        b.appendChild(el);
+      }
+      dz.onclick = function () { fi.click() };
+      dz.onkeydown = function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fi.click() } };
+      fi.onchange = function () { if (fi.files[0] && !uploading) pick(fi.files[0]); fi.value = "" };
+      ["dragenter", "dragover"].forEach(function (n) { dz.addEventListener(n, function (e) { e.preventDefault(); dz.classList.add("over") }) });
+      ["dragleave", "drop"].forEach(function (n) { dz.addEventListener(n, function (e) { e.preventDefault(); dz.classList.remove("over") }) });
+      dz.addEventListener("drop", function (e) { var f = e.dataTransfer.files[0]; if (f && !uploading) pick(f) });
+
+      function iframe(c, src, title) {
+        var w = document.createElement("div"); w.className = "yt";
+        var i = document.createElement("iframe"); i.src = src;
+        i.allowFullscreen = true; i.loading = "lazy"; i.title = title;
+        i.setAttribute("allow", "autoplay; fullscreen");
+        w.appendChild(i); c.appendChild(w);
+      }
+
+      function linkLine(c, url, label) {
+        var p = document.createElement("p"); p.className = "meta"; p.style.marginTop = "8px"; p.style.wordBreak = "break-all";
+        p.appendChild(document.createTextNode("🔗 " + label + ": "));
+        var a = document.createElement("a"); a.href = url; a.target = "_blank"; a.rel = "noopener noreferrer"; a.textContent = url;
+        p.appendChild(a); c.appendChild(p);
+      }
+      function driveLink(c, id) {
+        linkLine(c, "https://drive.google.com/file/d/" + id + "/view", "Link Google Drive");
+      }
+
+      function media(c, url) {
+        if (!/^https?:\/\//i.test(url)) return;
+        var yt = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|shorts\/|embed\/))([\w-]{11})/);
+        if (yt) { iframe(c, "https://www.youtube.com/embed/" + yt[1], "Video thí nghiệm"); linkLine(c, url, "Link video"); return }
+        var dr = url.match(/drive\.google\.com\/file\/d\/([\w-]+)/);
+        if (dr) { iframe(c, "https://drive.google.com/file/d/" + dr[1] + "/preview", "Tệp thí nghiệm"); driveLink(c, dr[1]); return }
+        var lh = url.match(/lh3\.googleusercontent\.com\/d\/([\w-]+)/);
+        if (lh) {
+          var im = document.createElement("img"); im.loading = "lazy"; im.alt = "Ảnh thí nghiệm"; im.src = url;
+          im.onerror = function () { im.onerror = null; im.src = "https://drive.google.com/thumbnail?id=" + lh[1] + "&sz=w1600" };
+          c.appendChild(im); driveLink(c, lh[1]); return;
+        }
+        var path = url.split("?")[0];
+        var el = null;
+        if (/\.(mp4|webm|mov|m4v|ogg)$/i.test(path)) { el = document.createElement("video"); el.controls = true; el.preload = "metadata"; el.src = url }
+        else if (/lh3\.googleusercontent\.com\/d\//.test(url) || /\.(png|jpe?g|gif|webp)$/i.test(path)) { el = document.createElement("img"); el.loading = "lazy"; el.alt = "Ảnh thí nghiệm"; el.src = url }
+        if (el) { c.appendChild(el); return }
+        var p = document.createElement("p"); p.style.marginTop = "12px";
+        var a = document.createElement("a"); a.href = url; a.target = "_blank"; a.rel = "noopener noreferrer"; a.textContent = "Xem ảnh / video";
+        p.appendChild(a); c.appendChild(p);
+      }
+
+      function say(t, c) { $("msg").textContent = t; $("msg").className = "msg " + (c || "") }
+
+      /* Mã xóa của các bài mình đã gửi được lưu trong trình duyệt này */
+      function rnd() { var a = new Uint8Array(12); crypto.getRandomValues(a); return Array.from(a, function (x) { return x.toString(16).padStart(2, "0") }).join("") }
+      function mine() { try { return JSON.parse(localStorage.getItem("tn_mine") || "{}") } catch (e) { return {} } }
+      function saveMine(o) { try { localStorage.setItem("tn_mine", JSON.stringify(o)) } catch (e) { } }
+
+      function delPost(d, btn) {
+        if (!confirm("Xóa bài \"" + (d.tn || "") + "\"?\nVideo/ảnh kèm theo cũng sẽ bị chuyển vào thùng rác Google Drive.")) return;
+        var mk = mine();
+        var params = { action: "delete", id: d.id || "", ts: d.id ? "" : (d.ts || "") };
+        if (d.id && mk[d.id]) params.key = mk[d.id];
+        else {
+          var pw = prompt("Bài này không được gửi từ trình duyệt này.\nNhập mật khẩu quản lý để xóa:");
+          if (!pw) return;
+          params.pass = pw;
+        }
+        btn.disabled = true; btn.textContent = "Đang xóa...";
+        api(params).then(function (j) {
+          if (!j.ok) throw new Error(j.reason || "fail");
+          if (d.id) { delete mk[d.id]; saveMine(mk); }
+          data = data.filter(function (x) { return x !== d }); render();
+        }).catch(function (err) {
+          btn.disabled = false; btn.textContent = "🗑 Xóa bài này";
+          var r = err && err.message;
+          alert(r === "badpass" ? "Sai mật khẩu quản lý." : r === "forbidden" ? "Bạn không có quyền xóa bài này." : r === "not_found" ? "Bài này đã bị xóa trước đó." : "Không xóa được, bạn thử lại sau nhé.");
+        });
+      }
+
+      $("f").addEventListener("submit", function (e) {
+        e.preventDefault();
+        if (!SCRIPT_URL) { say("Trang chưa được cấu hình nơi lưu bài (xem phần CẤU HÌNH trong file).", "err"); return }
+        var f = this;
+        if (uploading) { say("Đang tải file lên, vui lòng đợi.", "err"); return }
+        if (!["ten", "tn"].every(function (i) { return $(i).value.trim() })) { say("Vui lòng điền đủ các mục bắt buộc.", "err"); return }
+        var names = $("ten").value.split(/[,;\n]+/).map(function (x) { return x.trim().replace(/\s+/g, " ") }).filter(Boolean);
+        if (!names.length) { say("Vui lòng nhập ít nhất 1 tên thành viên.", "err"); $("ten").focus(); return }
+        var badName = names.filter(function (x) { return x.split(" ").length < 2 || !/^[\p{L}\s'.-]+$/u.test(x) });
+        if (badName.length) { say("Mỗi thành viên cần nhập đầy đủ họ và tên (ít nhất 2 từ, chỉ gồm chữ cái): " + badName[0], "err"); $("ten").focus(); return }
+        $("ten").value = names.join(", ");
+        var b = $("gui"); b.disabled = true;
+        $("lk").value = "";
+        var step = pending
+          ? uploadPending().then(function (url) { $("lk").value = url }, function (err) { var e = new Error("up"); e.detail = why(err && err.message); throw e })
+          : Promise.resolve();
+        step.then(function () {
+          b.disabled = true; say("Đang gửi bài...");
+          var fd = new URLSearchParams(new FormData(f));
+          var rid = rnd(), key = rnd() + rnd();
+          fd.set("rid", rid); fd.set("key", key);
+          return fetch(SCRIPT_URL, { method: "POST", mode: "no-cors", body: fd }).then(function () {
+            var mk = mine(); mk[rid] = key; saveMine(mk);
+          });
+        })
+          .then(function () {
+            say("Đã gửi thành công. Cảm ơn bạn! Đang mở lịch sử nộp...", "ok");
+            f.reset(); loaded = false; clearPick();
+            setTimeout(function () { say(""); show(2) }, 1500);
+          })
+          .catch(function (err) {
+            say(err && err.message === "up"
+              ? "Tải file lên Google Drive không thành công, bài chưa được gửi. Lý do: " + err.detail + "."
+              : "Không có kết nối. Bạn thử lại sau nhé.", "err");
+          })
+          .then(function () { b.disabled = false });
+      });
+
+      function load() {
+        var box = $("list");
+        if (!SCRIPT_URL) { box.innerHTML = ""; var d = document.createElement("div"); d.className = "empty"; d.textContent = "Trang chưa được cấu hình nơi lưu bài."; box.appendChild(d); return }
+        if (loaded) { render(); return }
+        box.innerHTML = ""; var l = document.createElement("div"); l.className = "empty"; l.textContent = "Đang tải..."; box.appendChild(l);
+        fetch(SCRIPT_URL).then(function (r) { return r.json() }).then(function (j) { data = Array.isArray(j) ? j : []; loaded = true; render() })
+          .catch(function () { box.innerHTML = ""; var d = document.createElement("div"); d.className = "empty"; d.textContent = "Không tải được danh sách. Thử lại sau nhé."; box.appendChild(d) });
+      }
+
+      function field(parent, title, text) {
+        if (!text) return;
+        var h = document.createElement("h4"); h.textContent = title;
+        var p = document.createElement("p"); p.textContent = text;
+        parent.appendChild(h); parent.appendChild(p);
+      }
+
+      /* Chấm điểm: bấm nút thì hộp thoại hỏi mật khẩu quản lý; nhập đúng mới hiện ô nhập điểm */
+      var adminPass = "";
+      function askAdmin(msg) {
+        if (adminPass) return Promise.resolve(true);
+        var pw = prompt("Cần mật khẩu quản lý để chấm điểm.\nNhập mật khẩu:");
+        if (!pw) return Promise.resolve(false);
+        msg.textContent = "Đang kiểm tra mật khẩu...";
+        /* gọi chấm điểm không kèm bài nào: mật khẩu đúng thì máy chủ trả "missing", sai thì trả "badpass" */
+        return api({ action: "score", pass: pw }).then(function (j) {
+          if (Array.isArray(j)) throw new Error("old");
+          if (j.reason === "badpass") { msg.textContent = "Sai mật khẩu quản lý."; return false }
+          if (j.reason === "nopass") { msg.textContent = "Chưa đặt mật khẩu quản lý (ADMIN_PASS) trong Code.gs."; return false }
+          adminPass = pw; msg.textContent = ""; return true;
+        }).catch(function () {
+          msg.textContent = "Không kiểm tra được mật khẩu. Hãy kiểm tra đã dán Code.gs mới và triển khai phiên bản mới chưa.";
+          return false;
+        });
+      }
+      function scoreBox(c, d) {
+        var box = document.createElement("div"); box.className = "score";
+        var has = d.diem !== "" && d.diem != null && !isNaN(Number(d.diem));
+        var line = document.createElement("div"); line.className = "sc-line";
+        line.textContent = has ? "⭐ Điểm: " + Number(d.diem) + "/10" : "⭐ Chưa chấm điểm";
+        box.appendChild(line);
+        if (d.nx) { var n = document.createElement("p"); n.className = "meta"; n.textContent = "Nhận xét: " + d.nx; box.appendChild(n) }
+        var open = document.createElement("button"); open.type = "button"; open.className = "btn";
+        open.textContent = has ? "✏️ Sửa điểm" : "✏️ Chấm điểm";
+        var msg = document.createElement("div"); msg.className = "meta"; msg.style.marginTop = "8px";
+        var form = null;
+        open.onclick = function () {
+          if (form) { form.remove(); form = null; return }
+          open.disabled = true;
+          askAdmin(msg).then(function (ok) {
+            open.disabled = false;
+            if (!ok) return;
+            form = document.createElement("div"); form.className = "sc-form";
+            var num = document.createElement("input"); num.type = "number"; num.min = 0; num.max = 10; num.step = 0.5;
+            num.placeholder = "Điểm (0–10)"; num.setAttribute("aria-label", "Điểm từ 0 đến 10"); if (has) num.value = Number(d.diem);
+            var nx = document.createElement("textarea"); nx.placeholder = "Nhận xét (không bắt buộc)"; nx.value = d.nx || "";
+            var act = document.createElement("div"); act.className = "sc-act";
+            var save = document.createElement("button"); save.type = "button"; save.className = "btn"; save.textContent = "Lưu điểm";
+            save.onclick = function () {
+              var v = num.value.trim();
+              if (v !== "" && (isNaN(Number(v)) || Number(v) < 0 || Number(v) > 10)) { msg.textContent = "Điểm phải từ 0 đến 10."; return }
+              save.disabled = true; msg.textContent = "Đang lưu...";
+              api({ action: "score", id: d.id || "", ts: d.id ? "" : (d.ts || ""), diem: v, nx: nx.value.trim(), pass: adminPass }).then(function (j) {
+                if (!j.ok) throw new Error(j.reason || "fail");
+                d.diem = v === "" ? "" : Number(v); d.nx = nx.value.trim(); render();
+              }).catch(function (err) {
+                save.disabled = false;
+                var r = err && err.message;
+                if (r === "badpass") { adminPass = ""; form.remove(); form = null; msg.textContent = "Mật khẩu không còn đúng. Bấm lại nút để nhập mật khẩu mới." }
+                else if (r === "not_found") msg.textContent = "Không tìm thấy bài này (có thể đã bị xóa)."
+                else msg.textContent = "Không lưu được. Hãy kiểm tra đã dán Code.gs mới và triển khai phiên bản mới chưa."
+              });
+            };
+            act.appendChild(save);
+            form.appendChild(num); form.appendChild(nx); form.appendChild(act);
+            box.insertBefore(form, msg);
+          });
+        };
+        box.appendChild(open); box.appendChild(msg);
+        c.appendChild(box);
+      }
+
+      function render() {
+        var q = $("q").value.trim().toLowerCase(), m = $("fm").value, box = $("list");
+        box.innerHTML = "";
+        var rows = data.filter(function (d) {
+          if (m && d.mon !== m) return false;
+          if (!q) return true;
+          return [d.tn, d.ten, d.mt, d.dc, d.cb, d.kq].join(" ").toLowerCase().indexOf(q) >= 0;
+        });
+        if (!rows.length) { var e = document.createElement("div"); e.className = "empty"; e.textContent = "Chưa có video nào."; box.appendChild(e); return }
+        rows.forEach(function (d) {
+          var c = document.createElement("article"); c.className = "card item";
+          var h = document.createElement("h3"); h.textContent = d.tn || "(không tên)";
+          var mt = document.createElement("div"); mt.className = "meta";
+          var t = new Date(d.ts);
+          mt.textContent = (d.ten ? "Thành viên: " + d.ten : "") + " · " + (d.mon || "") + (isNaN(t) ? "" : " · Nộp lúc " + t.toLocaleString("vi-VN"));
+          c.appendChild(h); c.appendChild(mt);
+          field(c, "Mục đích", d.mt); field(c, "Dụng cụ, hóa chất", d.dc); field(c, "Các bước", d.cb); field(c, "Kết quả", d.kq);
+          if (d.lk) media(c, d.lk);
+          scoreBox(c, d);
+          {
+            var del = document.createElement("button"); del.type = "button"; del.className = "del";
+            del.textContent = "🗑 Xóa bài này";
+            del.onclick = function () { delPost(d, del) };
+            c.appendChild(del);
+          }
+          box.appendChild(c);
+        });
+      }
+      $("q").oninput = render; $("fm").onchange = render;
+    })();
+  </script>
+</body>
+
+</html>
